@@ -13,6 +13,24 @@
     tagline: "Together in love, united in Christ, for His glory.",
     welcome:
       "With grateful hearts and so much joy, we invite you to celebrate the beginning of our forever. Your love, prayers, and presence mean the world to us. We cannot wait to share these beautiful days with you.",
+    story: {
+      title: "How Our Story Began ❤️",
+      paragraphs: [
+        "Sometimes, the most beautiful stories begin in the simplest and most unexpected ways. Ours began with a message.",
+        "It was shortly after my surgery when she reached out to check on me and see how I was recovering. Her message came at just the right time because, honestly, I needed that kind of care and attention. She asked what I would like her to get for me, but I told her not to bother. Three days later, she checked on me again, insisting that she really wanted to get me something. I remember telling her that she reminded me of Phoebe in the Bible, a woman who was known for her kindness and care for the saints.",
+        "Eventually, we started talking, but I soon discovered that someone else had already taken an interest in her. Out of respect, I decided to take a step back. I remember telling her that as much as I would have loved to be her friend, I didn't think we should continue talking, especially knowing she had never been in a relationship. I wanted to be careful with my heart and avoid developing feelings where things might not be appropriate.",
+        "Then came a particular phone conversation. I opened up about my background, my past, and some of the things that had become nightmares to me. The way she listened and responded brought a little light into places in my heart that had been wounded for so long. That conversation made me realise that if I continued getting close to this woman, I would most likely fall in love with her. Yet, because of the circumstances at the time, I chose to maintain my distance.",
+        "But our story wasn't quite over.",
+        "At some point, she began taking her time to respond to my messages. Sometimes it took three days, sometimes a whole week! I remember challenging her about it one day, and she explained that work had been keeping her busy. I jokingly told her that she wasn't as busy as I was, considering I was practically running three different jobs at the time. She burst into laughter, and somehow, I began to suspect that perhaps she wasn't as busy as she claimed!",
+        "I deleted her contact about four different times, each time resolving never to message or call again. But somehow, I would find myself saving her number again. Eventually, I saved it for what I considered the last time, with one condition: I wouldn't call or message her.",
+        "Then one day, she sent me a message.",
+        "I replied, only to discover something quite remarkable: the lady who sometimes took five days to respond was suddenly replying within seconds! What a miracle! 😂",
+        "And just like that, the conversations became more frequent, friendship blossomed, and what I had once tried so hard to avoid became one of the most beautiful gifts God would give me.",
+        "Looking back, I can only smile at how it all unfolded. From a simple message after surgery, to Phoebe in the Bible, to delayed replies, deleted contacts, and unexpected conversations, God was quietly writing a story I never imagined would become mine.",
+        "And now, by His grace, the two people whose story began with a simple act of kindness are preparing to become husband and wife.",
+        "What began with a message of care has become a lifetime of love. To God alone be the glory! ❤️",
+      ],
+    },
     verse:
       "Whoso findeth a wife findeth a good thing, and obtaineth favour of the LORD.",
     verseReference: "Proverbs 18:22 (KJV)",
@@ -139,6 +157,7 @@
   };
   const navigation = [
     { id: "home", label: "Home" },
+    { id: "story", label: "Our Story" },
     { id: "details", label: "Wedding Details" },
     { id: "programme", label: "Programme" },
     { id: "registry", label: "Gift Registry" },

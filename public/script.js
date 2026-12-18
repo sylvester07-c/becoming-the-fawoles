@@ -161,6 +161,17 @@
       ".welcome-copy > p:not(.eyebrow):not(.couple-signature)",
       wedding.welcome,
     );
+    setText("#story-title", wedding.story.title);
+    const storyParagraphs = wedding.story.paragraphs.map((text, index) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      if (index === 0) paragraph.className = "story-lead";
+      if (index === wedding.story.paragraphs.length - 1)
+        paragraph.className = "story-ending";
+      return paragraph;
+    });
+    $(".story-opening").replaceChildren(...storyParagraphs.slice(0, 2));
+    $(".story-continuation").replaceChildren(...storyParagraphs.slice(2));
     coupleSignature($(".couple-signature"));
     coupleSignature($(".footer-names"));
     setText(".footer-tagline", wedding.tagline);

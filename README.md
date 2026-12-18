@@ -41,6 +41,7 @@ becoming-the-fawoles/
 
 Edit `public/wedding-config.js` and refresh the page. The script applies these values to the HTML:
 
+- Update `wedding.story.title` and `wedding.story.paragraphs` to edit the couple's story. The first two paragraphs introduce the story; the rest appear under "Read our full story". Keep the matching story content in `public/index.html` in sync for visitors browsing without JavaScript.
 - Set `wedding.registry.url` to the external HTTPS registry URL. Its button becomes a working link that opens in a new tab.
 - Populate `wedding.programme` with the exact confirmed order. Each entry accepts `title`, plus optional `time`, `description`, and `participant`.
 - Set `wedding.reception` when confirmed.
