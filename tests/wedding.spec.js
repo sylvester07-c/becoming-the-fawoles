@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import "../wedding-config.js";
-import "../script.js";
+import "../public/wedding-config.js";
+import "../public/script.js";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 const { getCountdown, createCalendarEvent, getRegistryUrl } =
@@ -257,7 +257,7 @@ test("index.html works directly from disk without a server or build", async ({
 }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(pathToFileURL(path.resolve("index.html")).href);
+  await page.goto(pathToFileURL(path.resolve("public/index.html")).href);
   await expect(page.locator("h1")).toContainText("Oluwatobiloba");
   await expect(page.getByRole("timer")).toBeVisible();
   await page

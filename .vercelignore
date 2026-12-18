@@ -1,0 +1,13 @@
+archive/
+node_modules/
+dist/
+tests/
+test-results/
+playwright-report/
+playwright.config.js
+scripts/inspect.mjs
+tmp/
+.tools/
+.env
+.env.*
+*.local

@@ -1,4 +1,4 @@
-// Optional local preview server. Opening index.html directly also works.
+// Optional local preview server. Opening public/index.html directly also works.
 import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
@@ -10,11 +10,11 @@ const args = process.argv.slice(2);
 const value = (name, fallback) =>
   args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
 const port = Number(value("--port", "4180"));
-const directory = value("--directory", ".");
+const directory = value("--directory", "public");
 if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw new Error("Choose a valid port.");
-if (![".", "dist"].includes(directory))
-  throw new Error("Preview either the project or dist folder.");
+if (!["public", "dist"].includes(directory))
+  throw new Error("Preview either the public or dist folder.");
 const root = path.resolve(project, directory);
 const entryFiles = new Set([
   "index.html",
