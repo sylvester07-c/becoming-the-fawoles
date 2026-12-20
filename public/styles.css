@@ -1522,6 +1522,326 @@ p {
   color: var(--muted);
   margin-top: 11px;
 }
+.cash-gifts {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  align-items: center;
+  gap: 60px;
+  margin-top: 75px;
+  padding: 40px;
+  background: #eee5df;
+  border: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.cash-gifts .eyebrow {
+  margin-bottom: 14px;
+}
+.cash-gifts h3 {
+  font-size: clamp(34px, 3.5vw, 46px);
+  line-height: 1.1;
+}
+.cash-gifts-message {
+  max-width: 410px;
+  margin-top: 20px;
+  font-size: calc(10px + var(--text-size-increase));
+  color: var(--muted);
+}
+.cash-account {
+  min-width: 0;
+  background: #fffcf7;
+  border: 1px solid var(--line);
+  padding: 28px;
+}
+.cash-account dl {
+  margin: 0;
+}
+.cash-account dl > div + div {
+  margin-top: 18px;
+}
+.cash-account dt,
+.cash-account label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: calc(7px + var(--text-size-increase));
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cash-account dd {
+  margin: 0;
+  font-size: calc(12px + var(--text-size-increase));
+  color: var(--plum);
+  overflow-wrap: anywhere;
+}
+.cash-account label {
+  margin-top: 18px;
+}
+#cash-account-number {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--plum);
+}
+#cash-account-number:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.cash-copy-button {
+  margin-top: 18px;
+  width: 100%;
+}
+.cash-copy-status {
+  margin-top: 10px;
+  min-height: 1.7em;
+  font-size: calc(8px + var(--text-size-increase));
+  line-height: 1.7;
+  color: var(--muted);
+}
+.registry-catalogue {
+  margin-top: 85px;
+  padding-top: 45px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.registry-catalogue-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.registry-catalogue-heading .eyebrow {
+  margin-bottom: 10px;
+}
+.registry-catalogue-heading h3 {
+  font-size: clamp(32px, 3.2vw, 44px);
+  line-height: 1.15;
+}
+.registry-count,
+.registry-help,
+.registry-item-note {
+  color: var(--muted);
+  font-size: calc(9px + var(--text-size-increase));
+}
+.registry-count {
+  flex-shrink: 0;
+}
+.registry-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+.registry-filters button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: transparent;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: calc(9px + var(--text-size-increase));
+  cursor: pointer;
+}
+.registry-filters button:hover {
+  border-color: var(--plum-light);
+}
+.registry-filters button[aria-pressed="true"] {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: var(--ivory);
+}
+.registry-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+.registry-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid var(--line);
+  background: #fffcf7;
+  min-width: 0;
+}
+.registry-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.registry-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+}
+.registry-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  flex: 1;
+  min-width: 0;
+  padding: 26px 28px;
+}
+.registry-number {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--gold);
+}
+.registry-category {
+  margin-bottom: 12px;
+  font-size: calc(6px + var(--text-size-increase));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.registry-card h4 {
+  margin-bottom: 14px;
+  font-family: var(--serif);
+  font-size: calc(24px + var(--text-size-increase));
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--plum);
+}
+.registry-price {
+  font-size: calc(14px + var(--text-size-increase));
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--plum);
+  margin-bottom: 12px;
+}
+.registry-price-note,
+.registry-price-disclaimer {
+  font-size: calc(8px + var(--text-size-increase));
+  color: var(--muted);
+  line-height: 1.7;
+}
+.registry-price-note {
+  margin-bottom: 18px;
+}
+.registry-price-disclaimer {
+  margin-top: 18px;
+}
+.registry-availability {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  background: var(--ivory);
+  color: var(--plum);
+  font-size: calc(7px + var(--text-size-increase));
+}
+.registry-enquiry {
+  margin-top: 8px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: calc(8px + var(--text-size-increase));
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.registry-item-note {
+  margin: -10px 0 16px;
+  line-height: 1.6;
+}
+.registry-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  min-height: 44px;
+  font-size: calc(9px + var(--text-size-increase));
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.registry-product-link:hover {
+  color: var(--plum-light);
+}
+.registry-help {
+  max-width: 780px;
+  margin: 30px auto 0;
+  text-align: center;
+}
+.registry-help a {
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#contacts {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 1000px) {
+  .cash-gifts {
+    gap: 30px;
+    padding: 30px;
+  }
+  .registry-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .registry-catalogue-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .cash-gifts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+    padding: 24px;
+  }
+  .cash-account {
+    padding: 20px;
+  }
+  .cash-copy-button {
+    padding-inline: 12px;
+    font-size: calc(10px + var(--text-size-increase));
+  }
+  .registry-catalogue {
+    margin-top: 55px;
+    padding-top: 30px;
+  }
+  .registry-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .registry-card-body {
+    padding: 23px;
+  }
+  .registry-filters {
+    gap: 8px;
+  }
+  .registry-filters button {
+    padding-inline: 14px;
+  }
+}
 
 .families {
   padding-bottom: 90px;

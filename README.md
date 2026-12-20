@@ -42,13 +42,17 @@ becoming-the-fawoles/
 Edit `public/wedding-config.js` and refresh the page. The script applies these values to the HTML:
 
 - Update `wedding.story.title` and `wedding.story.paragraphs` to edit the couple's story. The first two paragraphs introduce the story; the rest appear under "Read our full story". Keep the matching story content in `public/index.html` in sync for visitors browsing without JavaScript.
-- Set `wedding.registry.url` to the external HTTPS registry URL. Its button becomes a working link that opens in a new tab.
+- Edit `wedding.registry.items` to update the 28 gifts. Each item has `name`, `category`, `store`, `url`, a local `image`, `imageAlt`, numeric `price`, `currency`, and `priceCheckedAt`. Optional fields include `priceMax` for a range, `priceNote`, `availability: "out-of-stock"`, and `enquire` for a family contact link. Run `npm run sync-registry` after editing to update the matching HTML and gift count for visitors without JavaScript.
+- Edit `wedding.registry.cashGifts` to update the cash-gift bank, account name, account number (stored as a string), and message. Run `npm run sync-registry` to keep the displayed details in sync, including for visitors without JavaScript. The copy button copies only the account number; if clipboard access is unavailable, it selects the number for manual copying.
+- All 28 gifts have seller photographs and prices checked on 20 December 2026. The list includes a 2011 Toyota Camry as a reference option and the approved used eight-seat L-shaped sofa at ₦400,000 from an Abuja seller on Umoja (delivery extra). Gift 28 is an Aeon 1.5HP inverter air conditioner with installation kit, listed at ₦309,800 on Jumia. The original Temu spice link sold labels without jars, so the requested replacement is a 12-piece Jumia jar set. Original links and photo/price sources are recorded in `public/assets/images/registry/sources.json`. The toaster is marked out of stock; its price is the last listed amount. Promotional prices and ranges are labelled, and delivery and applicable taxes are extra.
+- Guests are asked to coordinate gifts and delivery with the family representatives. This static list does not track reservations or purchases, and prices do not update automatically. Recheck the seller pages and update the amounts and check date when necessary.
+- Optionally set `wedding.registry.url` to an external HTTPS registry URL to point the introduction button there instead of the on-page list.
 - Populate `wedding.programme` with the exact confirmed order. Each entry accepts `title`, plus optional `time`, `description`, and `participant`.
 - Set `wedding.reception` when confirmed.
 - Set `wedding.hashtag` if supplied.
 - Update `wedding.gallery` to change or add photographs.
 
-The registry and order of service show **coming soon** until details are supplied. The countdown targets the church wedding on 23 January 2027 at 10:00 AM WAT. Both ceremony calendar files use the invitation's start times; no end time is invented.
+The gift registry contains the couple's supplied wishlist, photographs, and dated seller prices. Final prices and availability should be confirmed with each seller. The order of service shows **coming soon** until details are supplied. The countdown targets the church wedding on 23 January 2027 at 10:00 AM WAT. Both ceremony calendar files use the invitation's start times; no end time is invented.
 
 The original JPEG files are preserved in `archive/source-images/`. Optimised copies are in `public/assets/images/`.
 
@@ -94,4 +98,4 @@ npx playwright install chromium
 npm test
 ```
 
-Checks cover countdown boundaries, calendar times, registry configuration, navigation, downloads, mobile dialogs, all nine photographs, accessibility, six screen widths, and opening `public/index.html` directly without a server. The development server listens only on localhost.
+Checks cover countdown boundaries, calendar times, registry links and category filters, the gift list without JavaScript, registry configuration, navigation, downloads, mobile dialogs, all nine photographs, accessibility, six screen widths, and opening `public/index.html` directly without a server. The development server listens only on localhost.

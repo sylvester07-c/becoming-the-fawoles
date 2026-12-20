@@ -4,7 +4,7 @@ import "../public/wedding-config.js";
 import "../public/script.js";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
-const { getCountdown, createCalendarEvent, getRegistryUrl } =
+const { getCountdown, createCalendarEvent, getRegistryUrl, formatRegistryPrice } =
   globalThis.WEDDING_UTILS;
 const wedding = globalThis.WEDDING_CONFIG;
 test("countdown handles exact dates, rollovers, and the celebration state", () => {
@@ -93,8 +93,9 @@ test("invitation facts, links, downloads, and honest placeholders", async ({
     "favour-and-oluwatobiloba-church.ics",
   );
   await expect(
-    page.getByRole("button", { name: "Gift registry coming soon" }),
-  ).toBeDisabled();
+    page.getByRole("link", { name: "Browse our gift list" }),
+  ).toHaveAttribute("href", "#registry-gifts");
+  await expect(page.locator(".registry-card")).toHaveCount(28);
   await expect(page.locator("#programme")).toContainText(
     "The finer details, coming soon.",
   );
@@ -109,6 +110,107 @@ test("invitation facts, links, downloads, and honest placeholders", async ({
   expect(broken).toEqual([]);
   expect(errors).toEqual([]);
 });
+test("gift categories filter the supplied list and the car leads to the contacts", async ({ page }) => {
+  await page.goto("/#registry-gifts");
+  const cards = page.locator(".registry-card:visible");
+  await expect(cards).toHaveCount(28);
+  await expect(cards.last().locator("h4")).toHaveText("Inverter air conditioner (1.5HP)");
+  await expect(cards.last().locator(".registry-number")).toHaveText("28");
+  await expect(cards.last().locator(".registry-price")).toHaveText("₦309,800");
+  await expect(page.locator(".registry-list .registry-product-link[target='_blank']")).toHaveCount(28);
+  await expect(page.locator(".registry-media img")).toHaveCount(28);
+  await expect(page.locator(".registry-price").first()).toHaveText("₦44,000");
+  await expect(page.locator(".registry-availability")).toHaveText("Currently out of stock");
+  for (const [index, item] of wedding.registry.items.entries()) {
+    const card = page.locator(".registry-card").nth(index);
+    await expect(card.locator("h4")).toHaveText(item.name);
+    await expect(card.locator(".registry-price")).toHaveText(formatRegistryPrice(item));
+    const image = card.locator("img");
+    await expect(image).toHaveAttribute("src", item.image);
+    await expect(image).toHaveAttribute("alt", item.imageAlt);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
+    if (item.url) {
+      await expect(card.locator(".registry-product-link")).toHaveAttribute("href", item.url);
+      await expect(card.locator(".registry-product-link")).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  }
+  const kitchen = page.getByRole("button", { name: "Kitchen & dining", exact: true });
+  await kitchen.click();
+  await expect(kitchen).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(19);
+  await expect(page.locator(".registry-count")).toHaveText("19 gift ideas · Kitchen & dining");
+  await page.getByRole("button", { name: "Home & living", exact: true }).click();
+  await expect(cards).toHaveCount(8);
+  const special = page.getByRole("button", { name: "A special wish", exact: true });
+  await special.focus();
+  await page.keyboard.press("Enter");
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText("2011 Toyota Camry");
+  await expect(cards.locator(".registry-price")).toHaveText("₦10,000,000");
+  await expect(page.locator(".registry-count")).toHaveText("1 gift idea · A special wish");
+  await page.getByRole("link", { name: "Discuss this gift with our family: 2011 Toyota Camry", exact: true }).click();
+  await expect(page).toHaveURL(/#contacts$/);
+  await expect(page.locator("#contacts")).toBeInViewport();
+  await page.getByRole("button", { name: "All gifts", exact: true }).click();
+  await expect(cards).toHaveCount(28);
+});
+
+test("cash gifts copy the account number and offer manual copying when clipboard access fails", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.cashClipboardTest = { value: "", denied: false };
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (value) => {
+          if (window.cashClipboardTest.denied) throw new Error("Clipboard permission denied");
+          window.cashClipboardTest.value = value;
+        },
+      },
+    });
+  });
+  await page.goto("/#cash-gifts");
+  const section = page.locator("#cash-gifts");
+  await expect(section.locator(".cash-bank")).toHaveText("UBA");
+  await expect(section.locator(".cash-account-name")).toHaveText("Fawole Oluwatobi Kingsley");
+  const account = section.getByLabel("Account number", { exact: true });
+  await expect(account).toHaveValue("2095010999");
+  await expect(account).toHaveAttribute("readonly", "");
+  const button = section.getByRole("button", { name: "Copy account number", exact: true });
+  await button.click();
+  await expect.poll(() => page.evaluate(() => window.cashClipboardTest.value)).toBe("2095010999");
+  await expect(section.locator(".cash-copy-status")).toHaveText("Account number copied.");
+  await page.evaluate(() => { window.cashClipboardTest.denied = true; });
+  await button.click();
+  await expect(account).toBeFocused();
+  expect(await account.evaluate((input) => [input.selectionStart, input.selectionEnd])).toEqual([0, 10]);
+  await expect(section.locator(".cash-copy-status")).toHaveText("Account number selected. Please copy it manually.");
+});
+
+test("all gift links remain available without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto(pathToFileURL(path.resolve("public/index.html")).href);
+    await expect(page.locator(".registry-card")).toHaveCount(28);
+    await expect(page.locator(".registry-count")).toHaveText("28 gift ideas, chosen with love");
+    await expect(page.locator(".registry-filters")).toBeHidden();
+    await expect(page.locator(".cash-bank")).toHaveText("UBA");
+    await expect(page.locator(".cash-account-name")).toHaveText("Fawole Oluwatobi Kingsley");
+    await expect(page.getByLabel("Account number", { exact: true })).toHaveValue("2095010999");
+    await expect(page.locator(".cash-copy-button")).toBeHidden();
+    for (const [index, item] of wedding.registry.items.entries()) {
+      const card = page.locator(".registry-card").nth(index);
+      await expect(card.locator("h4")).toHaveText(item.name);
+      await expect(card.locator(".registry-product-link")).toHaveAttribute("href", item.url || "#contacts");
+      await expect(card.locator("img")).toHaveAttribute("src", item.image);
+      await expect(card.locator(".registry-price")).toHaveText(formatRegistryPrice(item));
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test("gallery opens, navigates with keys, closes, and restores focus", async ({
   page,
 }) => {
@@ -212,6 +314,8 @@ test("desktop and mobile meet automated WCAG AA checks", async ({ page }) => {
 test("responsive layouts have no horizontal overflow or clipped names", async ({
   page,
 }) => {
+  // Six widths and three full-page screenshots include the full photo registry.
+  test.setTimeout(60000);
   for (const width of [320, 390, 640, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");

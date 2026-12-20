@@ -24,6 +24,19 @@
     }
   }
 
+  function formatRegistryPrice(item) {
+    if (!Number.isFinite(item.price) || item.price <= 0) return "Price on request";
+    const formatter = new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: item.currency || "NGN",
+      maximumFractionDigits: 0,
+    });
+    const price = formatter.format(item.price);
+    return Number.isFinite(item.priceMax) && item.priceMax > item.price
+      ? `${price} – ${formatter.format(item.priceMax)}`
+      : price;
+  }
+
   function escapeIcs(value) {
     return value
       .replace(/\\/g, "\\\\")
@@ -81,6 +94,7 @@
   globalThis.WEDDING_UTILS = {
     getCountdown,
     getRegistryUrl,
+    formatRegistryPrice,
     createCalendarEvent,
   };
   if (typeof document === "undefined") return;
@@ -275,20 +289,148 @@
 
   function setupRegistry() {
     const url = getRegistryUrl();
-    if (!url) return;
-    const button = $(".button-coming-soon");
-    const link = document.createElement("a");
-    link.className = "button button-plum";
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.append("View gift registry ", icon("M7 17 17 7M7 7h10v10", 17));
-    const hint = document.createElement("span");
-    hint.className = "sr-only";
-    hint.textContent = " (opens in a new tab)";
-    link.append(hint);
-    button.replaceWith(link);
-    $(".registry-note").remove();
+    if (url) {
+      const link = $(".registry-action");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.replaceChildren("View gift registry ", icon("M7 17 17 7M7 7h10v10", 17));
+      const hint = document.createElement("span");
+      hint.className = "sr-only";
+      hint.textContent = " (opens in a new tab)";
+      link.append(hint);
+    }
+
+    const items = wedding.registry.items || [];
+    const list = $(".registry-list");
+    const cards = items.map((item, index) => {
+      const card = document.createElement("li");
+      card.className = "registry-card";
+      card.dataset.category = item.category;
+      const media = document.createElement("div");
+      media.className = "registry-media";
+      if (item.image) {
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.imageAlt || item.name;
+        image.width = 680;
+        image.height = 680;
+        image.loading = "lazy";
+        image.decoding = "async";
+        media.append(image);
+      }
+      const number = document.createElement("span");
+      number.className = "registry-number";
+      number.setAttribute("aria-hidden", "true");
+      number.textContent = String(index + 1).padStart(2, "0");
+      media.append(number);
+      if (item.availability === "out-of-stock") {
+        const badge = document.createElement("span");
+        badge.className = "registry-availability";
+        badge.textContent = "Currently out of stock";
+        media.append(badge);
+      }
+      const content = document.createElement("div");
+      content.className = "registry-card-body";
+      const category = document.createElement("p");
+      category.className = "registry-category";
+      category.textContent = item.category;
+      const title = document.createElement("h4");
+      title.textContent = item.name;
+      const price = document.createElement("p");
+      price.className = "registry-price";
+      price.textContent = formatRegistryPrice(item);
+      content.append(category, title, price);
+      if (item.priceNote) {
+        const note = document.createElement("p");
+        note.className = "registry-price-note";
+        note.textContent = item.priceNote;
+        content.append(note);
+      }
+      const link = document.createElement("a");
+      link.className = "registry-product-link";
+      const productUrl = getRegistryUrl(item.url);
+      if (productUrl) {
+        link.href = productUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(`View on ${item.store} `, icon("M7 17 17 7M7 7h10v10"));
+        link.setAttribute("aria-label", `View on ${item.store}: ${item.name} (opens in a new tab)`);
+      } else {
+        const note = document.createElement("p");
+        note.className = "registry-item-note";
+        note.textContent = "Please get in touch to discuss this gift.";
+        content.append(note);
+        link.href = "#contacts";
+        link.append("Get in touch ", icon("M5 12h14m-6-6 6 6-6 6"));
+        link.setAttribute("aria-label", `Get in touch about ${item.name}`);
+      }
+      content.append(link);
+      if (item.enquire && productUrl) {
+        const enquiry = document.createElement("a");
+        enquiry.className = "registry-enquiry";
+        enquiry.href = "#contacts";
+        enquiry.textContent = "Discuss this gift with our family";
+        enquiry.setAttribute("aria-label", `Discuss this gift with our family: ${item.name}`);
+        content.append(enquiry);
+      }
+      card.append(media, content);
+      return card;
+    });
+    list.replaceChildren(...cards);
+
+    const filters = $(".registry-filters");
+    const count = $(".registry-count");
+    const categories = ["All gifts", ...new Set(items.map((item) => item.category))];
+    const buttons = categories.map((category, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = category;
+      button.setAttribute("aria-pressed", String(index === 0));
+      button.setAttribute("aria-controls", list.id);
+      button.addEventListener("click", () => {
+        buttons.forEach((entry) => entry.setAttribute("aria-pressed", String(entry === button)));
+        cards.forEach((card) => {
+          card.hidden = index !== 0 && card.dataset.category !== category;
+        });
+        const visible = cards.filter((card) => !card.hidden).length;
+        count.textContent = `${visible} ${visible === 1 ? "gift idea" : "gift ideas"}${index ? ` · ${category}` : ", chosen with love"}`;
+      });
+      return button;
+    });
+    filters.replaceChildren(...buttons);
+    filters.hidden = items.length === 0;
+    count.textContent = `${items.length} gift ideas, chosen with love`;
+    setupCashGifts();
+  }
+
+  function setupCashGifts() {
+    const cash = wedding.registry.cashGifts;
+    const section = $("#cash-gifts");
+    if (!cash?.bank || !cash?.accountName || !cash?.accountNumber) {
+      section?.remove();
+      return;
+    }
+    if (!section) return;
+    setText(".cash-gifts-message", cash.message, section);
+    setText(".cash-bank", cash.bank, section);
+    setText(".cash-account-name", cash.accountName, section);
+    const account = $("#cash-account-number", section);
+    account.value = cash.accountNumber;
+    const button = $(".cash-copy-button", section);
+    const status = $(".cash-copy-status", section);
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(account.value);
+        status.textContent = "Account number copied.";
+      } catch {
+        account.focus();
+        account.select();
+        status.textContent = "Account number selected. Please copy it manually.";
+      }
+    });
   }
 
   function setupProgramme() {
