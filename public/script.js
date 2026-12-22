@@ -25,7 +25,7 @@
   }
 
   function formatRegistryPrice(item) {
-    if (!Number.isFinite(item.price) || item.price <= 0) return "Price on request";
+    if (!Number.isFinite(item.price) || item.price <= 0) return "";
     const formatter = new Intl.NumberFormat("en-NG", {
       style: "currency",
       currency: item.currency || "NGN",
@@ -337,10 +337,14 @@
       category.textContent = item.category;
       const title = document.createElement("h4");
       title.textContent = item.name;
-      const price = document.createElement("p");
-      price.className = "registry-price";
-      price.textContent = formatRegistryPrice(item);
-      content.append(category, title, price);
+      content.append(category, title);
+      const formattedPrice = formatRegistryPrice(item);
+      if (formattedPrice) {
+        const price = document.createElement("p");
+        price.className = "registry-price";
+        price.textContent = formattedPrice;
+        content.append(price);
+      }
       if (item.priceNote) {
         const note = document.createElement("p");
         note.className = "registry-price-note";

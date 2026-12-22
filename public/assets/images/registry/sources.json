@@ -156,13 +156,15 @@
     "availability": "confirm-with-seller"
   },
   {
-    "name": "Fridge",
-    "listingUrl": "https://www.jumia.com.ng/skyrun-138-litres-double-door-top-mount-fridge-black-420076569.html?utm_source=social&utm_medium=pdpshare",
-    "imageUrl": "https://ng.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/96/5670024/1.jpg?0238",
-    "localImage": "assets/images/registry/fridge.jpg",
-    "price": 260990,
+    "name": "Hisense 529L fridge with dispenser (RC-71WSI)",
+    "listingUrl": "https://fouanistore.com/nigeria-en/product/1202?hisense-sxs-refrigerator-529l-rc-71wsi-with-dispenser",
+    "priceSourceUrl": "https://fouanistore.com/nigeria-en/shop?category_id=15&category_name=refrigerator",
+    "imageUrl": "https://salva.ams3.cdn.digitaloceanspaces.com/production/tenants/fouani/picture/8/83981fb9-8239-4031-8ba1-586ad8aa3436/thumb.webp?_dc=1791976683",
+    "localImage": "assets/images/registry/fridge.webp",
+    "price": 840000,
     "currency": "NGN",
-    "checkedAt": "2026-12-20",
+    "checkedAt": "2026-12-22",
+    "priceNote": "Seller’s listed price · confirm price and availability.",
     "availability": "confirm-with-seller"
   },
   {
@@ -274,16 +276,12 @@
     "availability": "confirm-with-seller"
   },
   {
-    "name": "2011 Toyota Camry",
-    "listingUrl": "https://dealcentral.ng/listing/toyota-camry-48z7rx",
-    "originalUrl": "",
-    "imageUrl": "https://dealcentral.ng/uploads/listing_featured_photos/sSqC6Q0LwRgliqW9loSG2gpZmf7fs6B6.jpg",
-    "localImage": "assets/images/registry/2011-toyota-camry.jpg",
-    "price": 10000000,
-    "currency": "NGN",
-    "checkedAt": "2026-12-20",
-    "priceNote": "Reference listing · foreign used; final vehicle to be confirmed.",
-    "availability": "confirm-with-seller"
+    "name": "2011 Hyundai Elantra",
+    "listingUrl": "",
+    "imageSourceUrl": "https://www.autoweek.com/news/g1756531/2011-hyundai-elantra-limited/",
+    "imageUrl": "https://hips.hearstapps.com/autoweek/assets/s3fs-public/427009999-16.jpg",
+    "localImage": "assets/images/registry/2011-hyundai-elantra.jpg",
+    "checkedAt": "2026-12-22"
   },
   {
     "name": "Inverter air conditioner (1.5HP)",

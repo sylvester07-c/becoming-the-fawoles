@@ -37,6 +37,8 @@ const cards = globalThis.WEDDING_CONFIG.registry.items.map((item, index) => {
     ? `<img src="${escape(item.image)}" alt="${escape(item.imageAlt || item.name)}" width="680" height="680" loading="lazy" decoding="async" />`
     : "";
   const badge = item.availability === "out-of-stock" ? '<span class="registry-availability">Currently out of stock</span>' : "";
+  const formattedPrice = formatRegistryPrice(item);
+  const price = formattedPrice ? `<p class="registry-price">${escape(formattedPrice)}</p>` : "";
   const note = item.priceNote ? `<p class="registry-price-note">${escape(item.priceNote)}</p>` : "";
   const action = url
     ? `<a class="registry-product-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="View on ${escape(item.store)}: ${escape(item.name)} (opens in a new tab)">View on ${escape(item.store)} <span aria-hidden="true">↗</span></a>`
@@ -51,7 +53,7 @@ const cards = globalThis.WEDDING_CONFIG.registry.items.map((item, index) => {
               <div class="registry-card-body">
                 <p class="registry-category">${escape(item.category)}</p>
                 <h4>${escape(item.name)}</h4>
-                <p class="registry-price">${escape(formatRegistryPrice(item))}</p>
+                ${price}
                 ${note}
                 ${action}
                 ${enquiry}

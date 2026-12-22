@@ -117,14 +117,18 @@ test("gift categories filter the supplied list and the car leads to the contacts
   await expect(cards.last().locator("h4")).toHaveText("Inverter air conditioner (1.5HP)");
   await expect(cards.last().locator(".registry-number")).toHaveText("28");
   await expect(cards.last().locator(".registry-price")).toHaveText("₦309,800");
-  await expect(page.locator(".registry-list .registry-product-link[target='_blank']")).toHaveCount(28);
+  await expect(page.locator(".registry-list .registry-product-link[target='_blank']")).toHaveCount(27);
   await expect(page.locator(".registry-media img")).toHaveCount(28);
   await expect(page.locator(".registry-price").first()).toHaveText("₦44,000");
   await expect(page.locator(".registry-availability")).toHaveText("Currently out of stock");
   for (const [index, item] of wedding.registry.items.entries()) {
     const card = page.locator(".registry-card").nth(index);
     await expect(card.locator("h4")).toHaveText(item.name);
-    await expect(card.locator(".registry-price")).toHaveText(formatRegistryPrice(item));
+    if (item.price) {
+      await expect(card.locator(".registry-price")).toHaveText(formatRegistryPrice(item));
+    } else {
+      await expect(card.locator(".registry-price")).toHaveCount(0);
+    }
     const image = card.locator("img");
     await expect(image).toHaveAttribute("src", item.image);
     await expect(image).toHaveAttribute("alt", item.imageAlt);
@@ -146,10 +150,10 @@ test("gift categories filter the supplied list and the car leads to the contacts
   await special.focus();
   await page.keyboard.press("Enter");
   await expect(cards).toHaveCount(1);
-  await expect(cards).toContainText("2011 Toyota Camry");
-  await expect(cards.locator(".registry-price")).toHaveText("₦10,000,000");
+  await expect(cards).toContainText("2011 Hyundai Elantra");
+  await expect(cards.locator(".registry-price, .registry-price-note")).toHaveCount(0);
   await expect(page.locator(".registry-count")).toHaveText("1 gift idea · A special wish");
-  await page.getByRole("link", { name: "Discuss this gift with our family: 2011 Toyota Camry", exact: true }).click();
+  await page.getByRole("link", { name: "Get in touch about 2011 Hyundai Elantra", exact: true }).click();
   await expect(page).toHaveURL(/#contacts$/);
   await expect(page.locator("#contacts")).toBeInViewport();
   await page.getByRole("button", { name: "All gifts", exact: true }).click();
@@ -204,7 +208,11 @@ test("all gift links remain available without JavaScript", async ({ browser }) =
       await expect(card.locator("h4")).toHaveText(item.name);
       await expect(card.locator(".registry-product-link")).toHaveAttribute("href", item.url || "#contacts");
       await expect(card.locator("img")).toHaveAttribute("src", item.image);
-      await expect(card.locator(".registry-price")).toHaveText(formatRegistryPrice(item));
+      if (item.price) {
+        await expect(card.locator(".registry-price")).toHaveText(formatRegistryPrice(item));
+      } else {
+        await expect(card.locator(".registry-price")).toHaveCount(0);
+      }
     }
   } finally {
     await context.close();
