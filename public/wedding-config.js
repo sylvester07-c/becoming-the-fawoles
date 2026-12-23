@@ -16,6 +16,7 @@
     story: {
       title: "How Our Story Began ❤️",
       paragraphs: [
+        "Sometimes, the most beautiful stories begin in the simplest and most unexpected ways. Ours began with a message.",
         "It all began shortly after my surgery when she reached out to check on me and see how I was recovering. Her message came at just the right time, I must say. 😀 A few days later, she checked on me again.",
         "I remember telling her that she reminded me of Phoebe in the Bible, a woman commended for her kindness and care for the saints. Little did I know that this was just the beginning of something much more beautiful.",
         "There was, however, one particular phone conversation. I opened up about my background, my past, and some painful experiences that had stayed with me for a long time. The way she listened and responded brought so much light. She listened with such wisdom, kindness and understanding that, by the end of that conversation, I knew one thing: if I continued getting close to this woman, I was probably going to fall in love with her! And so, I decided to maintain my distance.",
