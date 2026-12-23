@@ -462,12 +462,6 @@
         position: "50% 55%",
       },
       {
-        src: "assets/images/our-favourite-day.webp",
-        alt: "Oluwatobiloba in a tuxedo beside Favour in a pink dress holding white flowers",
-        caption: "All dressed up, together",
-        position: "50% 42%",
-      },
-      {
         src: "assets/images/side-by-side.webp",
         alt: "Favour and Oluwatobiloba taking a mirror photo together",
         caption: "The little moments",

@@ -104,7 +104,7 @@ test("invitation facts, links, downloads, and honest placeholders", async ({
       "content-type"
     ],
   ).toContain("application/pdf");
-  expect((await page.request.get("/assets/og-image.jpg")).ok()).toBe(true);
+  expect((await page.request.get("/assets/og-image-outdoors.jpg")).ok()).toBe(true);
   await page.locator(".footer").scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   expect(broken).toEqual([]);
@@ -232,15 +232,15 @@ test("gallery opens, navigates with keys, closes, and restores focus", async ({
     page.getByRole("dialog", { name: "Photo gallery" }),
   ).toBeVisible();
   await expect(page.locator(".lightbox-figure figcaption")).toContainText(
-    "1 / 9",
+    "1 / 8",
   );
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator(".lightbox-figure figcaption")).toContainText(
-    "9 / 9",
+    "8 / 8",
   );
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(".lightbox-figure figcaption")).toContainText(
-    "1 / 9",
+    "1 / 8",
   );
   await page.keyboard.press("Escape");
   await expect(
@@ -248,7 +248,7 @@ test("gallery opens, navigates with keys, closes, and restores focus", async ({
   ).not.toBeVisible();
   await expect(first).toBeFocused();
   await page.getByRole("button", { name: "A few more moments" }).click();
-  await expect(page.locator(".photo-button")).toHaveCount(9);
+  await expect(page.locator(".photo-button")).toHaveCount(8);
   for (const image of await page.locator(".photo-button:visible img").all()) {
     await image.scrollIntoViewIfNeeded();
     await expect

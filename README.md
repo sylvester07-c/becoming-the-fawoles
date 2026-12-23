@@ -98,4 +98,4 @@ npx playwright install chromium
 npm test
 ```
 
-Checks cover countdown boundaries, calendar times, registry links and category filters, the gift list without JavaScript, registry configuration, navigation, downloads, mobile dialogs, all nine photographs, accessibility, six screen widths, and opening `public/index.html` directly without a server. The development server listens only on localhost.
+Checks cover countdown boundaries, calendar times, registry links and category filters, the gift list without JavaScript, registry configuration, navigation, downloads, mobile dialogs, all eight photographs, accessibility, six screen widths, and opening `public/index.html` directly without a server. The development server listens only on localhost.
