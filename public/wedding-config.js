@@ -51,8 +51,8 @@
         month: "January 2027",
         time: "1:00 PM",
         venue: "Eddy Nwimazu Compound",
-        address: "Ubaekwem.",
-        mapsQuery: "Eddy Nwimazu Compound, Ubaekwem",
+        address: "Ubaekwem, Ihiala, Anambra State.",
+        mapsQuery: "Eddy Nwimazu Compound, Ubaekwem, Ihiala, Anambra State",
       },
       {
         id: "church",
