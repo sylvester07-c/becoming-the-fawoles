@@ -39,7 +39,7 @@
         "Late Mr. Edwin Chukwuemeka Nwimazu",
         "Late Mrs. Ngozi Livina Nwimazu",
       ],
-      groom: ["Mr and Mrs Abiodun Oluwaseun Fawole"],
+      groom: ["Mr and Mrs Abiodun Oluwasegun Fawole"],
     },
     events: [
       {
