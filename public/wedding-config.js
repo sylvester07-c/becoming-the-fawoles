@@ -5,6 +5,7 @@
   // Add the exact order of service when supplied by the couple.
   const wedding = {
     title: "Becoming the Fawoles",
+    sealText: "TobifoundFavour January 2027",
     couple: {
       bride: { firstName: "Favour", fullName: "Nnabude Favour" },
       groom: { firstName: "Oluwatobiloba", fullName: "Fawole Oluwatobiloba" },
@@ -14,7 +15,6 @@
     welcome:
       "With grateful hearts and so much joy, we invite you to celebrate the beginning of our forever. Your love, prayers, and presence mean the world to us. We cannot wait to share these beautiful days with you.",
     story: {
-      title: "How Our Story Began ❤️",
       paragraphs: [
         "Sometimes, the most beautiful stories begin in the simplest and most unexpected ways. Ours began with a message.",
         "It all began shortly after my surgery when she reached out to check on me and see how I was recovering. Her message came at just the right time, I must say. 😀 A few days later, she checked on me again.",

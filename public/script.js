@@ -167,15 +167,12 @@
       document.createElement("br"),
       yearLabel,
     );
-    setText(
-      ".wedding-seal textPath",
-      `${wedding.title.toUpperCase()} · ${month.toUpperCase()} ${year} · `,
-    );
+    setText(".wedding-seal textPath", wedding.sealText);
+    $(".wedding-seal").setAttribute("aria-label", wedding.sealText);
     setText(
       ".welcome-copy > p:not(.eyebrow):not(.couple-signature)",
       wedding.welcome,
     );
-    setText("#story-title", wedding.story.title);
     const storyParagraphs = wedding.story.paragraphs.map((text, index) => {
       const paragraph = document.createElement("p");
       paragraph.textContent = text;

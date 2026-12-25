@@ -512,9 +512,12 @@ p {
   letter-spacing: -0.055em;
   margin-bottom: 26px;
 }
-.hero-bride {
+.hero-bride,
+.hero-groom {
   display: block;
-  font-size: calc(clamp(88px, 8.4vw, 126px) + var(--text-size-increase));
+  font-size: calc(clamp(49px, 5.45vw, 82px) + var(--text-size-increase));
+  letter-spacing: -0.045em;
+  white-space: nowrap;
 }
 .hero-amp {
   display: block;
@@ -524,12 +527,6 @@ p {
   line-height: 0.95;
   padding-left: 112px;
   margin: 2px 0 7px;
-}
-.hero-groom {
-  display: block;
-  font-size: calc(clamp(49px, 5.45vw, 82px) + var(--text-size-increase));
-  letter-spacing: -0.045em;
-  white-space: nowrap;
 }
 .hero-tagline {
   font-size: calc(13px + var(--text-size-increase));
@@ -2064,6 +2061,7 @@ p {
     min-height: 800px;
     padding-top: 145px;
   }
+  .hero-bride,
   .hero-groom {
     font-size: calc(6vw + var(--text-size-increase));
   }
@@ -2179,13 +2177,11 @@ p {
     gap: 38px;
     grid-template-columns: 1.1fr 1fr;
   }
-  .hero-bride {
-    font-size: calc(89px + var(--text-size-increase));
-  }
   .hero-amp {
     font-size: calc(40px + var(--text-size-increase));
     padding-left: 85px;
   }
+  .hero-bride,
   .hero-groom {
     font-size: calc(5.65vw + var(--text-size-increase));
   }
@@ -2491,15 +2487,13 @@ p {
   .hero h1 {
     margin-bottom: 20px;
   }
-  .hero-bride {
-    font-size: calc(clamp(86px, 21vw, 117px) + var(--text-size-increase));
-  }
   .hero-amp {
     padding-left: 0;
     font-size: calc(38px + var(--text-size-increase));
     line-height: 0.75;
     margin: 5px 0 10px;
   }
+  .hero-bride,
   .hero-groom {
     font-size: calc(clamp(44px, 11.4vw, 70px) + var(--text-size-increase));
   }
@@ -3014,6 +3008,7 @@ p {
     padding-inline: 10px;
     gap: 7px;
   }
+  .hero-bride,
   .hero-groom {
     font-size: calc(11.1vw + var(--text-size-increase));
   }
