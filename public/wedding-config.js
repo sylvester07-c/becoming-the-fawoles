@@ -416,13 +416,6 @@
           image: "assets/images/registry/duvet-set.jpg",
         },
         {
-          name: "2011 Hyundai Elantra",
-          category: "A special wish",
-          url: "",
-          imageAlt: "2011 Hyundai Elantra",
-          image: "assets/images/registry/2011-hyundai-elantra.jpg",
-        },
-        {
           name: "Inverter air conditioner (1.5HP)",
           category: "Home & living",
           store: "Jumia",

@@ -95,7 +95,7 @@ test("invitation facts, links, downloads, and honest placeholders", async ({
   await expect(
     page.getByRole("link", { name: "Browse our gift list" }),
   ).toHaveAttribute("href", "#registry-gifts");
-  await expect(page.locator(".registry-card")).toHaveCount(28);
+  await expect(page.locator(".registry-card")).toHaveCount(27);
   await expect(page.locator("#programme")).toContainText(
     "The finer details, coming soon.",
   );
@@ -110,15 +110,15 @@ test("invitation facts, links, downloads, and honest placeholders", async ({
   expect(broken).toEqual([]);
   expect(errors).toEqual([]);
 });
-test("gift categories filter the supplied list and the car leads to the contacts", async ({ page }) => {
+test("gift categories filter the supplied list", async ({ page }) => {
   await page.goto("/#registry-gifts");
   const cards = page.locator(".registry-card:visible");
-  await expect(cards).toHaveCount(28);
+  await expect(cards).toHaveCount(27);
   await expect(cards.last().locator("h4")).toHaveText("Inverter air conditioner (1.5HP)");
-  await expect(cards.last().locator(".registry-number")).toHaveText("28");
+  await expect(cards.last().locator(".registry-number")).toHaveText("27");
   await expect(cards.last().locator(".registry-price")).toHaveText("₦309,800");
   await expect(page.locator(".registry-list .registry-product-link[target='_blank']")).toHaveCount(27);
-  await expect(page.locator(".registry-media img")).toHaveCount(28);
+  await expect(page.locator(".registry-media img")).toHaveCount(27);
   await expect(page.locator(".registry-price").first()).toHaveText("₦44,000");
   await expect(page.locator(".registry-availability")).toHaveText("Currently out of stock");
   for (const [index, item] of wedding.registry.items.entries()) {
@@ -146,18 +146,12 @@ test("gift categories filter the supplied list and the car leads to the contacts
   await expect(page.locator(".registry-count")).toHaveText("19 gift ideas · Kitchen & dining");
   await page.getByRole("button", { name: "Home & living", exact: true }).click();
   await expect(cards).toHaveCount(8);
-  const special = page.getByRole("button", { name: "A special wish", exact: true });
-  await special.focus();
+  await expect(page.locator(".registry-count")).toHaveText("8 gift ideas · Home & living");
+  await expect(page.getByRole("button", { name: "A special wish", exact: true })).toHaveCount(0);
+  const allGifts = page.getByRole("button", { name: "All gifts", exact: true });
+  await allGifts.focus();
   await page.keyboard.press("Enter");
-  await expect(cards).toHaveCount(1);
-  await expect(cards).toContainText("2011 Hyundai Elantra");
-  await expect(cards.locator(".registry-price, .registry-price-note")).toHaveCount(0);
-  await expect(page.locator(".registry-count")).toHaveText("1 gift idea · A special wish");
-  await page.getByRole("link", { name: "Get in touch about 2011 Hyundai Elantra", exact: true }).click();
-  await expect(page).toHaveURL(/#contacts$/);
-  await expect(page.locator("#contacts")).toBeInViewport();
-  await page.getByRole("button", { name: "All gifts", exact: true }).click();
-  await expect(cards).toHaveCount(28);
+  await expect(cards).toHaveCount(27);
 });
 
 test("cash gifts copy the account number and offer manual copying when clipboard access fails", async ({ page }) => {
@@ -196,8 +190,8 @@ test("all gift links remain available without JavaScript", async ({ browser }) =
   try {
     const page = await context.newPage();
     await page.goto(pathToFileURL(path.resolve("public/index.html")).href);
-    await expect(page.locator(".registry-card")).toHaveCount(28);
-    await expect(page.locator(".registry-count")).toHaveText("28 gift ideas, chosen with love");
+    await expect(page.locator(".registry-card")).toHaveCount(27);
+    await expect(page.locator(".registry-count")).toHaveText("27 gift ideas, chosen with love");
     await expect(page.locator(".registry-filters")).toBeHidden();
     await expect(page.locator(".cash-bank")).toHaveText("UBA");
     await expect(page.locator(".cash-account-name")).toHaveText("Fawole Oluwatobi Kingsley");
